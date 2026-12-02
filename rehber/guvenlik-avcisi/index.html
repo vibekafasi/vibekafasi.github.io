@@ -159,7 +159,7 @@ footer{padding-block:30px 46px;color:var(--sonuk);font-size:13.5px;border-top:1p
   <div class="son" style="margin:34px 0 0;text-align:left">
    <h2 style="font-size:clamp(22px,3vw,30px)">⬇️ Skill'i indir</h2>
    <p>guvenlik-avcisi.zip · 13 rehber dosyası + 10 tarama betiği · MIT lisans</p>
-   <div class="cta" style="justify-content:flex-start"><a class="dug ana" href="guvenlik-avcisi.zip" download data-vk-yok-on>Güvenlik Avcısı'nı indir</a></div>
+   <div class="cta" style="justify-content:flex-start"><a class="dug ana" href="guvenlik-avcisi.zip" download data-vk-yok-on data-sayac="guvenlik">Güvenlik Avcısı'nı indir</a></div>
   </div>
 </div>
 
@@ -199,10 +199,15 @@ footer{padding-block:30px 46px;color:var(--sonuk);font-size:13.5px;border-top:1p
 <div class="son">
   <h2>Hacklenmeden önce sen hackle 🔒</h2>
   <p>Takıldığın yer olursa Telegram kanalımıza yaz. Claude Code'u aboneliksiz kurmak için <a href="/rehber/claude-aboneliksiz/">bu rehbere</a> bak.</p>
-  <div class="cta"><a class="dug ana" href="guvenlik-avcisi.zip" download data-vk-yok-on>Skill'i indir</a><a class="dug cam" href="https://t.me/vibekafasi" target="_blank" rel="noopener">Telegram kanalı</a></div>
+  <div class="cta"><a class="dug ana" href="guvenlik-avcisi.zip" download data-vk-yok-on data-sayac="guvenlik">Skill'i indir</a><a class="dug cam" href="https://t.me/vibekafasi" target="_blank" rel="noopener">Telegram kanalı</a></div>
 </div>
 </main>
 <footer>© 2026 Vibe Kafası · Instagram / TikTok / YouTube @vibe.kafasi · Telegram t.me/vibekafasi<br>Kodla, Üret, Öğren, Eğlen!<br><small>Güvenlik Avcısı MIT lisanslıdır. Yalnız kendi uygulamanda kullan; profesyonel denetimin yerine geçmez.</small></footer>
+<script data-goatcounter="https://vibekafasi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+// indirme sayacı: ana sayfadaki "kişi ücretsiz araçlarımızı aldı" kutusu bu sayıyı GoatCounter'dan okur (indir-<anahtar>)
+document.querySelectorAll('[data-sayac]').forEach(a=>a.addEventListener('click',()=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:'indir-'+a.dataset.sayac,title:'İndirme: '+a.dataset.sayac,event:true})}catch(e){}}));
+</script>
 <script src="/assets/vk-nav.js" defer></script>
 </body>
 </html>

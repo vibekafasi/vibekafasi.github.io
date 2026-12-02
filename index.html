@@ -516,12 +516,21 @@ footer .kanal a.sos-telegram:hover,footer .kanal a.sos-telegram:focus-visible{ba
 // görünür olunca yumuşakça gel
 const go=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ac');go.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.gor').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.bento,.adimlar,.guven')?(i%3)*.08:0)+'s';go.observe(el)});
-// sayaç: yalnız gerçek sayılar (assets/sayilar.json, bot istatistiğinden). Dosya yoksa sayaç görünmez.
-fetch('assets/sayilar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
-  if(!d||!d.araclar)return;const ad={mahkeme:'Mahkeme',cizgifilm:'Çizgi Film',kafa:'KAFA Asistan',studyo:'Stüdyo',dert:'İlk Müşteri',turbo:'TURBO'};
-  const top=Object.values(d.araclar).reduce((a,b)=>a+(+b||0),0);if(top<1)return;
+// sayaç: yalnız gerçek sayılar. Telegram botu araçları: assets/sayilar.json (sunucu yazar, biçimine dokunma).
+// Siteden indirilen araçlar: GoatCounter "indir-<anahtar>" olayı (rehber sayfasındaki data-sayac düğmesi).
+// YENİ ARAÇ = her zaman buraya ekle: Telegram'daysa AD'a ad, siteden iniyorsa SITE'ye anahtar+ad ve indirme düğmesine data-sayac="<anahtar>".
+const AD={mahkeme:'Mahkeme',cizgifilm:'Çizgi Film',kafa:'KAFA Asistan',studyo:'Stüdyo',dert:'İlk Müşteri',turbo:'TURBO'};
+const SITE={guvenlik:'Güvenlik Avcısı'};
+const sayi=x=>{const n=parseInt(String(x??'').replace(/\D/g,''),10);return isNaN(n)?0:n};
+Promise.all([
+  fetch('assets/sayilar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ...Object.keys(SITE).map(k=>fetch('https://vibekafasi.goatcounter.com/counter/'+encodeURIComponent('indir-'+k)+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>[k,j?sayi(j.count):0]).catch(()=>[k,0]))
+]).then(([d,...site])=>{
+  const ad=Object.assign({},AD,SITE),araclar=Object.assign({},(d&&d.araclar)||{});
+  for(const [k,v] of site) if(v>0) araclar[k]=v;
+  const top=Object.values(araclar).reduce((a,b)=>a+(+b||0),0);if(top<1)return;
   const el=document.getElementById('sayac'),n=document.getElementById('sy-top');el.hidden=false;
-  document.getElementById('sy-alt').innerHTML=Object.entries(d.araclar).filter(([k,v])=>v>0).map(([k,v])=>`<span>${ad[k]||k} <b>${(+v).toLocaleString('tr-TR')}</b></span>`).join('');
+  document.getElementById('sy-alt').innerHTML=Object.entries(araclar).filter(([k,v])=>v>0).map(([k,v])=>`<span>${ad[k]||k} <b>${(+v).toLocaleString('tr-TR')}</b></span>`).join('');
   const az=matchMedia('(prefers-reduced-motion:reduce)').matches;if(az){n.textContent=top.toLocaleString('tr-TR');return}
   new IntersectionObserver((g,o)=>{if(!g[0].isIntersecting)return;o.disconnect();const t0=performance.now();
     (function f(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);n.textContent=Math.round(top*e).toLocaleString('tr-TR');if(k<1)requestAnimationFrame(f)})(t0)}).observe(el);

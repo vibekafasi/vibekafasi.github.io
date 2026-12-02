@@ -25,3 +25,4 @@ Unutulsa bile main'e gönderimden sonra **Site bakımı (otomatik)** iş akış�
 - Yazı tiplerini yenilemek: `python3 bakim/yazi_indir.py`
 - Arama motoru doğrulama kodları: `bakim/dogrulama.json`
 - Sabit kurallar: `assets/sayilar.json` biçimine dokunulmaz; araç kartları yalnızca Telegram botuna bağlanır.
+- Sayaç (Serdar, 02.12.2026): **her yeni araç ana sayfadaki "kişi ücretsiz araçlarımızı aldı" kutusuna eklenir.** Telegram botundan verilen araç: `index.html` içindeki `AD` listesine ad. Siteden indirilen araç (ör. Güvenlik Avcısı): `SITE` listesine anahtar+ad ve indirme düğmesine `data-sayac="<anahtar>"`; sayı GoatCounter "indir-<anahtar>" olayından okunur (GoatCounter ayarı "allow using the visitor counter" açık olmalı).
