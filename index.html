@@ -237,7 +237,7 @@ h2 .kel.renk.dol{color:var(--kr,var(--tq))}
 @keyframes kupDon{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
 /* kartlara kendi rengi */
 .kart{--ac:40,213,215}
-.kart[data-renk="or"]{--ac:244,154,70}.kart[data-renk="mor"]{--ac:163,77,245}
+.kart[data-renk="or"]{--ac:244,154,70}.kart[data-renk="mor"]{--ac:163,77,245}.kart[data-renk="tq"]{--ac:40,213,215}
 .kart::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(var(--ac),.2),transparent 45%)!important}
 /* kutuların kenarında dolaşan ışık */
 .adim,.guven>div{--ac:40,213,215;position:relative;isolation:isolate}
@@ -439,6 +439,15 @@ footer .kanal a.sos-telegram:hover,footer .kanal a.sos-telegram:focus-visible{ba
         <div class="alt-sira"><a class="dug ana kucuk" href="rehber/guvenlik-avcisi/">Rehber ve indir</a></div>
       </article>
 
+      <article class="kart gor" data-renk="tq">
+        <div class="rozetler"><span class="rz yeni">Yeni</span><span class="rz ucr">Ücretsiz</span></div>
+        <div class="ikon i-tq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.8-.6 6 1.2 6 4.5"/></svg></div>
+        <h3>VIBE AGENT TEAM</h3>
+        <p>Claude Code'a 5 kişilik yazılım ekibi: lider, mimar, geliştirici, QA ve güvenlik. Geliştirici kendi işini onaylayamaz.</p>
+        <ul><li>Bağımsız test ve güvenlik denetimi</li><li>Kancalarla rol koruması ve tehlikeli komut kalkanı</li><li>Gerçek ölçüm: tek ajan ile karşılaştırma</li></ul>
+        <div class="alt-sira"><a class="dug ana kucuk" href="rehber/vibe-agent-team/">Rehber ve indir</a></div>
+      </article>
+
       <article class="kart yakinda gor" data-renk="or"><span class="kilit">YAKINDA</span>
         <div class="ikon i-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 6v6c0 4.7 3.4 8.6 8 9.5 4.6-.9 8-4.8 8-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
         <h3>GÜVENLİ BAŞLANGIÇ</h3>
@@ -520,7 +529,7 @@ document.querySelectorAll('.gor').forEach((el,i)=>{el.style.transitionDelay=(el.
 // Siteden indirilen araçlar: GoatCounter "indir-<anahtar>" olayı (rehber sayfasındaki data-sayac düğmesi).
 // YENİ ARAÇ = her zaman buraya ekle: Telegram'daysa AD'a ad, siteden iniyorsa SITE'ye anahtar+ad ve indirme düğmesine data-sayac="<anahtar>".
 const AD={mahkeme:'Mahkeme',cizgifilm:'Çizgi Film',kafa:'KAFA Asistan',studyo:'Stüdyo',dert:'İlk Müşteri',turbo:'TURBO'};
-const SITE={guvenlik:'Güvenlik Avcısı'};
+const SITE={guvenlik:'Güvenlik Avcısı',agentteam:'Vibe Agent Team'};
 const sayi=x=>{const n=parseInt(String(x??'').replace(/\D/g,''),10);return isNaN(n)?0:n};
 Promise.all([
   fetch('assets/sayilar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://vibekafasi.github.io/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority>
+<url><loc>https://vibekafasi.github.io/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority>
  <xhtml:link rel="alternate" hreflang="tr" href="https://vibekafasi.github.io/"/>
  <xhtml:link rel="alternate" hreflang="ru" href="https://vibekafasi.github.io/ru/"/>
  <xhtml:link rel="alternate" hreflang="en" href="https://vibekafasi.github.io/en/"/>
@@ -3895,5 +3895,7 @@
 <url><loc>https://vibekafasi.github.io/rehber/claude-video-editor/</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority>
 </url>
 <url><loc>https://vibekafasi.github.io/rehber/guvenlik-avcisi/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority>
+</url>
+<url><loc>https://vibekafasi.github.io/rehber/vibe-agent-team/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority>
 </url>
 </urlset>
