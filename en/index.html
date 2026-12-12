@@ -428,6 +428,15 @@ footer .kanal a.sos-telegram:hover,footer .kanal a.sos-telegram:focus-visible{ba
         <div class="alt-sira"><a class="dug cam kucuk" href="https://t.me/vibekafasibot?start=turbo" target="_blank" rel="noopener">Get it on Telegram</a></div>
       </article>
 
+      <article class="kart gor">
+        <div class="rozetler"><span class="rz yeni">New</span><span class="rz ucr">Free guide</span></div>
+        <div class="ikon i-tq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7M3 12h11M3 17h7"/><path d="m15 8 6 4-6 4z" fill="currentColor"/></svg></div>
+        <h3>MOTION</h3>
+        <p>Motion design from a single sentence. Your first motion video with free tools, no camera, team or studio. (Guide in Turkish.)</p>
+        <ul><li>7 ready-made prompts for Claude</li><li>Screen recording and music, step by step</li><li>5 common mistakes and fixes</li></ul>
+        <div class="alt-sira"><a class="dug cam kucuk" href="https://t.me/vibekafasibot?start=motion" target="_blank" rel="noopener">Get it on Telegram</a></div>
+      </article>
+
       <article class="kart yakinda gor" data-renk="or"><span class="kilit">SOON</span>
         <div class="ikon i-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 6v6c0 4.7 3.4 8.6 8 9.5 4.6-.9 8-4.8 8-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
         <h3>SAFE START</h3>
@@ -507,7 +516,7 @@ const go=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.gor').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.bento,.adimlar,.guven')?(i%3)*.08:0)+'s';go.observe(el)});
 // sayaç: yalnız gerçek sayılar (assets/sayilar.json, bot istatistiğinden). Dosya yoksa sayaç görünmez.
 fetch('/assets/sayilar.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
-  if(!d||!d.araclar)return;const ad={mahkeme:'Mahkeme',cizgifilm:'Cartoon',kafa:'KAFA Asistan',studyo:'Stüdyo',dert:'First Customer',turbo:'TURBO'};
+  if(!d||!d.araclar)return;const ad={mahkeme:'Mahkeme',cizgifilm:'Cartoon',kafa:'KAFA Asistan',studyo:'Stüdyo',dert:'First Customer',turbo:'TURBO',motion:'MOTION'};
   const top=Object.values(d.araclar).reduce((a,b)=>a+(+b||0),0);if(top<1)return;
   const el=document.getElementById('sayac'),n=document.getElementById('sy-top');el.hidden=false;
   document.getElementById('sy-alt').innerHTML=Object.entries(d.araclar).filter(([k,v])=>v>0).map(([k,v])=>`<span>${ad[k]||k} <b>${(+v).toLocaleString('en-US')}</b></span>`).join('');

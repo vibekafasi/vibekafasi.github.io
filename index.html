@@ -430,6 +430,15 @@ footer .kanal a.sos-telegram:hover,footer .kanal a.sos-telegram:focus-visible{ba
         <div class="alt-sira"><a class="dug cam kucuk" href="https://t.me/vibekafasibot?start=turbo" target="_blank" rel="noopener">Telegram'dan al</a></div>
       </article>
 
+      <article class="kart gor">
+        <div class="rozetler"><span class="rz yeni">Yeni</span><span class="rz ucr">Ücretsiz rehber</span></div>
+        <div class="ikon i-tq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7M3 12h11M3 17h7"/><path d="m15 8 6 4-6 4z" fill="currentColor"/></svg></div>
+        <h3>MOTION</h3>
+        <p>Tek bir cümleyle hareketli tasarım. Kamera, ekip ve stüdyo olmadan, ücretsiz araçlarla ilk motion videon.</p>
+        <ul><li>Claude'a yazacağın 7 hazır cümle</li><li>Ekran kaydı ve müzik, adım adım</li><li>Sık yapılan 5 hata ve çözümü</li></ul>
+        <div class="alt-sira"><a class="dug cam kucuk" href="https://t.me/vibekafasibot?start=motion" target="_blank" rel="noopener">Telegram'dan al</a></div>
+      </article>
+
       <article class="kart gor" data-renk="or">
         <div class="rozetler"><span class="rz yeni">Yeni</span><span class="rz ucr">Ücretsiz</span></div>
         <div class="ikon i-or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 6v6c0 4.7 3.4 8.6 8 9.5 4.6-.9 8-4.8 8-9.5V6z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5"/></svg></div>
@@ -528,7 +537,7 @@ document.querySelectorAll('.gor').forEach((el,i)=>{el.style.transitionDelay=(el.
 // sayaç: yalnız gerçek sayılar. Telegram botu araçları: assets/sayilar.json (sunucu yazar, biçimine dokunma).
 // Siteden indirilen araçlar: GoatCounter "indir-<anahtar>" olayı (rehber sayfasındaki data-sayac düğmesi).
 // YENİ ARAÇ = her zaman buraya ekle: Telegram'daysa AD'a ad, siteden iniyorsa SITE'ye anahtar+ad ve indirme düğmesine data-sayac="<anahtar>".
-const AD={mahkeme:'Mahkeme',cizgifilm:'Çizgi Film',kafa:'KAFA Asistan',studyo:'Stüdyo',dert:'İlk Müşteri',turbo:'TURBO'};
+const AD={mahkeme:'Mahkeme',cizgifilm:'Çizgi Film',kafa:'KAFA Asistan',studyo:'Stüdyo',dert:'İlk Müşteri',turbo:'TURBO',motion:'MOTION'};
 const SITE={guvenlik:'Güvenlik Avcısı',agentteam:'Vibe Agent Team'};
 const sayi=x=>{const n=parseInt(String(x??'').replace(/\D/g,''),10);return isNaN(n)?0:n};
 Promise.all([
